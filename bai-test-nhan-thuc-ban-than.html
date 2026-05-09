@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khám Phá Bản Thân — Bài Test Sinh Viên</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #5B4FD9;
+  --purple-light: #EEF0FF;
+  --purple-dark: #3D34A5;
+  --teal: #0F9B7E;
+  --teal-light: #E0F5EF;
+  --blue: #2176AE;
+  --blue-light: #E3F0FB;
+  --amber: #C9710A;
+  --amber-light: #FEF3E2;
+  --bg: #F8F7FF;
+  --surface: #FFFFFF;
+  --text: #1A1835;
+  --text-muted: #6B6880;
+  --border: #E3E1F0;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.bg-deco {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.bg-deco::before {
+  content: '';
+  position: absolute; top: -120px; right: -120px;
+  width: 480px; height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91,79,217,0.12) 0%, transparent 70%);
+}
+.bg-deco::after {
+  content: '';
+  position: absolute; bottom: -100px; left: -80px;
+  width: 360px; height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(15,155,126,0.1) 0%, transparent 70%);
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+  position: relative; z-index: 1;
+}
+
+/* INTRO */
+.intro { text-align: center; }
+.brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--purple); margin-bottom: 40px;
+  padding: 6px 16px; border: 1px solid rgba(91,79,217,0.2);
+  border-radius: 99px; background: var(--purple-light);
+}
+.hero-icon {
+  width: 88px; height: 88px; border-radius: 24px;
+  background: linear-gradient(135deg, var(--purple) 0%, #8B7FF5 100%);
+  margin: 0 auto 28px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 12px 40px rgba(91,79,217,0.3);
+}
+.hero-icon svg { width: 44px; height: 44px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.intro h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 38px);
+  font-weight: 700; line-height: 1.25;
+  color: var(--text); margin-bottom: 14px;
+}
+.intro h1 em { font-style: italic; color: var(--purple); }
+.intro p {
+  font-size: 15px; color: var(--text-muted); line-height: 1.75;
+  max-width: 480px; margin: 0 auto 28px;
+}
+
+.tag-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 32px; }
+.tag {
+  font-size: 12px; font-weight: 600; padding: 6px 14px;
+  border-radius: 99px; letter-spacing: 0.3px;
+}
+.tag-purple { background: var(--purple-light); color: var(--purple-dark); }
+.tag-teal   { background: var(--teal-light);   color: var(--teal); }
+.tag-blue   { background: var(--blue-light);   color: var(--blue); }
+.tag-amber  { background: var(--amber-light);  color: var(--amber); }
+
+.meta { font-size: 13px; color: var(--text-muted); margin-bottom: 32px; }
+.meta span { margin: 0 8px; }
+.meta span::before { content: '·'; margin-right: 8px; }
+.meta span:first-child::before { display: none; }
+
+.btn-start {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--purple) 0%, #8B7FF5 100%);
+  color: #fff; font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 15px; font-weight: 600; padding: 14px 36px;
+  border: none; border-radius: 99px; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(91,79,217,0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(91,79,217,0.45); }
+.btn-start svg { width: 18px; height: 18px; }
+
+/* QUIZ */
+.quiz { display: none; }
+
+.progress-wrap { margin-bottom: 28px; }
+.progress-top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px;
+}
+.progress-label { font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+.progress-count { font-size: 12px; font-weight: 600; color: var(--purple); }
+.progress-bar {
+  height: 5px; background: var(--border); border-radius: 99px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple) 0%, #8B7FF5 100%);
+  border-radius: 99px; transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.section-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 99px; margin-bottom: 16px;
+}
+
+.q-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px 28px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(26,24,53,0.05);
+}
+.q-text {
+  font-size: 17px; font-weight: 600; line-height: 1.55;
+  color: var(--text); margin-bottom: 8px;
+}
+.q-hint { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; font-style: italic; }
+
+.options { display: flex; flex-direction: column; gap: 9px; }
+.opt {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 16px; border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); cursor: pointer;
+  background: #FAFAFA; transition: all 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.opt:hover { border-color: var(--purple); background: var(--purple-light); }
+.opt.selected { border-color: var(--purple); background: var(--purple-light); }
+.opt-radio {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid #CCC; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.18s;
+}
+.opt.selected .opt-radio { border-color: var(--purple); background: var(--purple); }
+.opt.selected .opt-radio::after {
+  content: ''; width: 8px; height: 8px; border-radius: 50%; background: #fff;
+}
+.opt-text { font-size: 14px; color: var(--text); line-height: 1.45; }
+.opt.selected .opt-text { color: var(--purple-dark); font-weight: 500; }
+
+.nav-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 8px;
+}
+.btn-nav {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 14px; font-weight: 600; padding: 10px 22px;
+  border-radius: 99px; cursor: pointer; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--text); transition: all 0.18s;
+}
+.btn-nav:hover:not(:disabled) { border-color: var(--purple); color: var(--purple); background: var(--purple-light); }
+.btn-nav:disabled { opacity: 0.35; cursor: default; }
+.btn-nav.primary {
+  background: var(--purple); color: #fff; border-color: var(--purple);
+  box-shadow: 0 4px 14px rgba(91,79,217,0.3);
+}
+.btn-nav.primary:hover:not(:disabled) { background: var(--purple-dark); border-color: var(--purple-dark); color: #fff; }
+.btn-nav svg { width: 16px; height: 16px; }
+
+/* RESULT */
+.result { display: none; }
+
+.result-hero {
+  text-align: center; padding: 36px 20px 28px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(26,24,53,0.05);
+}
+.result-emoji { font-size: 56px; margin-bottom: 14px; line-height: 1; }
+.result-type { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+.result-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 4vw, 30px); font-weight: 700; margin-bottom: 12px;
+}
+.result-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; max-width: 420px; margin: 0 auto; }
+
+.score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+@media (max-width: 440px) { .score-grid { grid-template-columns: 1fr; } }
+
+.score-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px;
+}
+.sc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.sc-label { font-size: 12px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.3px; }
+.sc-val { font-size: 22px; font-weight: 700; }
+.sc-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.sc-fill { height: 100%; border-radius: 99px; transition: width 1s cubic-bezier(0.4,0,0.2,1) 0.3s; }
+.sc-tag { font-size: 11px; font-weight: 600; margin-top: 8px; }
+
+.advice-section { margin-bottom: 20px; }
+.advice-title { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; padding-left: 4px; }
+
+.advice-card {
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 10px;
+  border: 1px solid transparent;
+}
+.advice-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.advice-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.advice-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.advice-card-label { font-size: 13px; font-weight: 700; }
+.advice-card-status { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 99px; margin-left: auto; }
+.advice-card-text { font-size: 13px; line-height: 1.7; color: var(--text-muted); padding-left: 42px; }
+
+.result-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding-top: 8px; }
+.btn-action {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 14px; font-weight: 600; padding: 11px 24px;
+  border-radius: 99px; cursor: pointer; transition: all 0.18s; border: 1.5px solid var(--border);
+}
+.btn-action.primary {
+  background: linear-gradient(135deg, var(--purple), #8B7FF5);
+  color: #fff; border-color: transparent;
+  box-shadow: 0 6px 20px rgba(91,79,217,0.3);
+}
+.btn-action.primary:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(91,79,217,0.4); }
+.btn-action.secondary { background: var(--surface); color: var(--text); }
+.btn-action.secondary:hover { border-color: var(--purple); color: var(--purple); background: var(--purple-light); }
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--text); color: #fff; font-size: 13px; font-weight: 500;
+  padding: 10px 22px; border-radius: 99px;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  z-index: 999; white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+.fade-in { animation: fadeUp 0.4s cubic-bezier(0.4,0,0.2,1) both; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<div class="bg-deco"></div>
+
+<div class="container">
+
+<!-- INTRO SCREEN -->
+<div id="intro" class="intro fade-in">
+  <div class="brand">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    Bài Test Sinh Viên Cao Đẳng
+  </div>
+
+  <div class="hero-icon">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 14c-5 0-8 2-8 3v1h16v-1c0-1-3-3-8-3z"/><path d="M17 11l2 2 4-4"/></svg>
+  </div>
+
+  <h1>Khám Phá <em>Bản Thân</em><br>& Định Hướng Phát Triển</h1>
+  <p>Bài kiểm tra 20 câu hỏi giúp bạn hiểu rõ năng lực thực sự của mình và xác định hướng phát triển phù hợp nhất trong giai đoạn sinh viên.</p>
+
+  <div class="tag-row">
+    <span class="tag tag-purple">🧠 Nhận thức bản thân</span>
+    <span class="tag tag-teal">🔧 Kỹ năng</span>
+    <span class="tag tag-blue">💙 Thái độ</span>
+    <span class="tag tag-amber">🛡 Kỷ luật</span>
+  </div>
+
+  <p class="meta">
+    <span>20 câu hỏi</span>
+    <span>~10 phút</span>
+    <span>Không có đáp án đúng/sai</span>
+  </p>
+
+  <button class="btn-start" onclick="startQuiz()">
+    Bắt đầu làm bài
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </button>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz" class="quiz">
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span class="progress-label" id="section-name">Nhận thức bản thân</span>
+      <span class="progress-count" id="q-count">1 / 20</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="pbar" style="width:5%"></div></div>
+  </div>
+
+  <div id="section-pill"></div>
+
+  <div class="q-card fade-in" id="q-card">
+    <p class="q-text" id="q-text"></p>
+    <p class="q-hint" id="q-hint"></p>
+    <div class="options" id="opts"></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-nav" id="btn-prev" onclick="prev()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Trước
+    </button>
+    <button class="btn-nav primary" id="btn-next" onclick="next()">
+      Tiếp theo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="result" class="result">
+  <div class="result-hero">
+    <div class="result-emoji" id="r-emoji"></div>
+    <p class="result-type">Kết quả của bạn</p>
+    <h2 class="result-title" id="r-title"></h2>
+    <p class="result-desc" id="r-desc"></p>
+  </div>
+
+  <div class="score-grid" id="score-grid"></div>
+
+  <div class="advice-section">
+    <p class="advice-title">Lời khuyên dành riêng cho bạn</p>
+    <div id="advice-cards"></div>
+  </div>
+
+  <div class="result-actions">
+    <button class="btn-action secondary" onclick="restart()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      Làm lại
+    </button>
+    <button class="btn-action primary" onclick="shareResult()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+      Chia sẻ kết quả
+    </button>
+  </div>
+</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SECTIONS = [
+  { id:'awareness', label:'Nhận thức bản thân', color:'var(--purple)', bg:'var(--purple-light)', textColor:'var(--purple-dark)', fill:'#5B4FD9', icon:'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z' },
+  { id:'skills',    label:'Kỹ năng',            color:'var(--teal)',   bg:'var(--teal-light)',   textColor:'var(--teal)',      fill:'#0F9B7E', icon:'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z' },
+  { id:'attitude',  label:'Thái độ',             color:'var(--blue)',   bg:'var(--blue-light)',   textColor:'var(--blue)',      fill:'#2176AE', icon:'M4.318 6.318a4.5 4.5 0 0 0 0 6.364L12 20.364l7.682-7.682a4.5 4.5 0 0 0-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 0 0-6.364 0z' },
+  { id:'discipline',label:'Kỷ luật bản thân',   color:'var(--amber)',  bg:'var(--amber-light)',  textColor:'var(--amber)',     fill:'#C9710A', icon:'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z' }
+];
+
+const QUESTIONS = [
+  {s:0, q:'Bạn có thể mô tả rõ ràng điểm mạnh và điểm yếu của bản thân không?', hint:'Nghĩ đến khả năng tự đánh giá trong học tập và cuộc sống.', o:['Tôi biết rất rõ, có thể liệt kê ngay','Biết một phần, còn nhiều điều chưa chắc','Ít khi suy nghĩ đến điều này','Chưa bao giờ tự đánh giá bản thân']},
+  {s:0, q:'Bạn có biết mình muốn làm nghề gì sau khi tốt nghiệp không?', hint:'', o:['Có, định hướng rõ ràng và đang thực hiện','Có hướng nhưng còn mơ hồ, chưa chắc','Đang phân vân giữa vài lựa chọn','Chưa biết, chưa nghĩ đến']},
+  {s:0, q:'Bạn hiểu rõ ngành học của mình mở ra những cơ hội nghề nghiệp nào?', hint:'', o:['Rất rõ, đã tìm hiểu cụ thể','Biết sơ qua, chưa nghiên cứu kỹ','Biết rất ít','Hầu như chưa tìm hiểu']},
+  {s:0, q:'Khi gặp thất bại, bạn thường phản ứng như thế nào?', hint:'', o:['Phân tích nguyên nhân và rút kinh nghiệm','Buồn một chút rồi tiếp tục','Mất động lực khá lâu','Thường đổ lỗi cho hoàn cảnh hoặc người khác']},
+  {s:0, q:'Bạn có biết phong cách học tập hiệu quả nhất của mình không?', hint:'Ví dụ: học qua hình ảnh, nghe giảng, thực hành...', o:['Có, đã áp dụng và thấy hiệu quả rõ rệt','Biết một phần nhưng chưa tận dụng tốt','Chưa thực sự chú ý đến điều này','Chưa bao giờ nghĩ đến']},
+  {s:1, q:'Kỹ năng giao tiếp của bạn ở mức nào?', hint:'Cả giao tiếp bằng lời nói và văn bản.', o:['Tốt, tự tin trong hầu hết tình huống','Ổn trong nhóm nhỏ, còn ngại với đám đông','Còn nhiều hạn chế, thường ngại nói','Rất khó khăn khi diễn đạt ý kiến']},
+  {s:1, q:'Bạn có thể sử dụng công nghệ phục vụ học tập và công việc không?', hint:'Công cụ văn phòng, tìm kiếm thông tin, AI...', o:['Thành thạo và biết ứng dụng sáng tạo','Sử dụng được những công cụ cơ bản','Còn hạn chế, cần học thêm nhiều','Hầu như chưa có kỹ năng này']},
+  {s:1, q:'Khả năng làm việc nhóm của bạn như thế nào?', hint:'', o:['Tốt, đóng góp tích cực và phối hợp ăn ý','Bình thường, làm được nhưng chưa nổi bật','Thường gặp khó khăn khi phối hợp','Thích làm một mình hơn làm nhóm']},
+  {s:1, q:'Bạn có kỹ năng quản lý thời gian không?', hint:'', o:['Có, lên kế hoạch và thực hiện đều đặn','Có kế hoạch nhưng hay bị trễ hoặc thiếu nhất quán','Ít khi lên kế hoạch, thường làm theo cảm hứng','Không có thói quen quản lý thời gian']},
+  {s:1, q:'Bạn tự đánh giá khả năng giải quyết vấn đề của mình thế nào?', hint:'', o:['Thường tìm ra giải pháp sáng tạo và hiệu quả','Giải quyết được vấn đề thông thường','Thường cần sự trợ giúp từ người khác','Hay bế tắc và không biết bắt đầu từ đâu']},
+  {s:2, q:'Thái độ của bạn với việc học và nâng cao kiến thức như thế nào?', hint:'', o:['Chủ động học hỏi, không chờ thầy cô dạy','Học tốt khi có động lực, đôi khi thiếu chủ động','Chỉ học đủ để qua môn','Thụ động, ít quan tâm đến việc học']},
+  {s:2, q:'Khi nhận phản hồi tiêu cực về bản thân, bạn xử lý như thế nào?', hint:'', o:['Tiếp nhận cởi mở và tìm cách cải thiện','Cần thời gian nhưng sẽ cải thiện','Thường phòng thủ, khó tiếp nhận','Rất khó chịu, thường bỏ qua không thay đổi']},
+  {s:2, q:'Bạn có tôn trọng sự khác biệt quan điểm của người khác không?', hint:'', o:['Luôn lắng nghe và tôn trọng, dù không đồng ý','Thường tôn trọng nhưng đôi khi khó chịu','Hay phán xét quan điểm khác','Rất khó chấp nhận ý kiến trái chiều']},
+  {s:2, q:'Bạn có tinh thần trách nhiệm với công việc và cam kết của mình không?', hint:'', o:['Luôn giữ lời và hoàn thành đúng hạn','Thường thực hiện, đôi khi trễ','Hay trì hoãn và thất hứa vô tình','Ít khi thực hiện đúng những gì đã cam kết']},
+  {s:2, q:'Bạn cảm thấy thế nào khi phải làm việc ngoài vùng an toàn?', hint:'Thử điều mới, đảm nhận thử thách lớn hơn...', o:['Hào hứng, đó là cơ hội phát triển','Hơi lo nhưng vẫn sẵn sàng thử','Thường e ngại và do dự nhiều','Tránh né, thích ở trong vùng an toàn']},
+  {s:3, q:'Bạn có thực hiện kế hoạch học tập/cá nhân một cách nhất quán không?', hint:'', o:['Có, duy trì thói quen và ít khi bỏ lỡ','Cố gắng nhưng hay bị gián đoạn','Kế hoạch thường không đi đến kết thúc','Hầu như không thực hiện được kế hoạch dài hạn']},
+  {s:3, q:'Bạn kiểm soát việc sử dụng mạng xã hội / điện thoại như thế nào?', hint:'', o:['Chủ động giới hạn và sử dụng có mục đích','Cố kiểm soát nhưng thường bị cuốn vào','Dành nhiều thời gian hơn dự định','Hầu như không kiểm soát được']},
+  {s:3, q:'Khi cảm thấy lười biếng hoặc không có hứng, bạn làm gì?', hint:'', o:['Nhắc nhở mục tiêu và tự thúc đẩy','Nghỉ ngơi một lúc rồi tiếp tục','Thường bỏ luôn hôm đó','Thường dẫn đến bỏ nhiều ngày liên tiếp']},
+  {s:3, q:'Bạn có duy trì thói quen tốt cho sức khỏe không?', hint:'Ngủ đủ giấc, ăn uống, vận động...', o:['Có, chú trọng và duy trì đều đặn','Cố gắng nhưng hay thất thường','Biết là quan trọng nhưng ít chú ý','Hầu như không quan tâm']},
+  {s:3, q:'Bạn có đặt mục tiêu cụ thể và theo dõi tiến độ thực hiện không?', hint:'', o:['Có, mục tiêu rõ ràng và theo dõi thường xuyên','Có mục tiêu nhưng ít khi kiểm tra tiến độ','Mục tiêu thường mơ hồ, thiếu cụ thể','Không có thói quen đặt mục tiêu']}
+];
+
+const ADVICE = [
+  { high: 'Tiếp tục mở rộng tự nhận thức bằng cách ghi nhật ký học tập, thử các bài kiểm tra tính cách (MBTI, DISC) và tìm người cố vấn để nhận phản hồi khách quan.', low: 'Dành 10 phút mỗi ngày để tự hỏi: "Hôm nay mình làm tốt điều gì? Cần cải thiện điều gì?" Hãy viết nhật ký cảm xúc và vẽ bản đồ giá trị cá nhân của mình.' },
+  { high: 'Nâng kỹ năng lên tầm chuyên nghiệp: tham gia câu lạc bộ, cuộc thi sinh viên hoặc dự án thực tế. Xây dựng portfolio cá nhân để thể hiện năng lực với nhà tuyển dụng.', low: 'Tập trung vào 1–2 kỹ năng cốt lõi trong ngành. Tham gia nhóm học tập, luyện tập giao tiếp mỗi ngày và tận dụng các khóa học online miễn phí như Coursera, YouTube.' },
+  { high: 'Duy trì tư duy phát triển bằng cách chủ động tìm kiếm thử thách mới, truyền cảm hứng cho bạn bè và xây dựng mạng lưới quan hệ tích cực xung quanh bạn.', low: 'Bắt đầu thay đổi 1 thói quen nhỏ mỗi tuần. Tìm "lý do tại sao" bạn học ngành này — nguồn động lực bền vững nhất luôn đến từ bên trong, không phải từ áp lực bên ngoài.' },
+  { high: 'Nâng cấp hệ thống kỷ luật bằng Pomodoro, time-blocking hoặc OKR cá nhân. Chia sẻ kinh nghiệm với bạn bè để cùng nhau giữ cam kết và tăng trách nhiệm.', low: 'Bắt đầu với cam kết nhỏ 5 phút mỗi ngày. Dùng app theo dõi thói quen, tắt thông báo không cần thiết và tìm một người bạn đồng hành cùng phát triển.' }
+];
+
+let cur = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+
+function show(id) {
+  ['intro','quiz','result'].forEach(s => document.getElementById(s).style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function startQuiz() { show('quiz'); render(); }
+
+function render() {
+  const q = QUESTIONS[cur];
+  const sec = SECTIONS[q.s];
+
+  document.getElementById('pbar').style.width = ((cur+1)/QUESTIONS.length*100) + '%';
+  document.getElementById('q-count').textContent = (cur+1) + ' / ' + QUESTIONS.length;
+  document.getElementById('section-name').textContent = sec.label;
+
+  const pill = document.getElementById('section-pill');
+  pill.innerHTML = `<span class="section-pill" style="background:${sec.bg};color:${sec.textColor}">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${sec.icon}"/></svg>
+    ${sec.label}
+  </span>`;
+
+  document.getElementById('q-text').textContent = (cur+1) + '. ' + q.q;
+  const hint = document.getElementById('q-hint');
+  hint.textContent = q.hint; hint.style.display = q.hint ? 'block' : 'none';
+
+  const opts = document.getElementById('opts');
+  opts.innerHTML = '';
+  q.o.forEach((o, i) => {
+    const d = document.createElement('div');
+    d.className = 'opt' + (answers[cur] === i ? ' selected' : '');
+    d.innerHTML = `<div class="opt-radio"></div><span class="opt-text">${o}</span>`;
+    d.onclick = () => select(i);
+    opts.appendChild(d);
+  });
+
+  document.getElementById('btn-prev').disabled = cur === 0;
+  const nb = document.getElementById('btn-next');
+  if (cur === QUESTIONS.length - 1) {
+    nb.innerHTML = 'Xem kết quả <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>';
+  } else {
+    nb.innerHTML = 'Tiếp theo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+  }
+
+  const card = document.getElementById('q-card');
+  card.classList.remove('fade-in');
+  void card.offsetWidth;
+  card.classList.add('fade-in');
+}
+
+function select(i) { answers[cur] = i; render(); }
+
+function prev() { if (cur > 0) { cur--; render(); } }
+
+function next() {
+  if (answers[cur] === null) { showToast('Hãy chọn một đáp án trước khi tiếp tục!'); return; }
+  if (cur < QUESTIONS.length - 1) { cur++; render(); }
+  else showResult();
+}
+
+function calcScores() {
+  const totals = [0,0,0,0], counts = [0,0,0,0];
+  QUESTIONS.forEach((q,i) => {
+    if (answers[i] !== null) { totals[q.s] += (3 - answers[i]); counts[q.s]++; }
+  });
+  return SECTIONS.map((s,i) => ({ ...s, score: counts[i] ? Math.round(totals[i]/counts[i]/3*100) : 0 }));
+}
+
+function showResult() {
+  const sc = calcScores();
+  const avg = Math.round(sc.reduce((a,b)=>a+b.score,0)/sc.length);
+
+  let emoji, title, desc;
+  if (avg >= 75) {
+    emoji='🌟'; title='Nền tảng vững chắc';
+    desc='Bạn đang sở hữu nền tảng rất tốt. Hãy tiếp tục phát huy điểm mạnh và chú ý cải thiện những lĩnh vực còn hạn chế để vươn xa hơn.';
+  } else if (avg >= 50) {
+    emoji='🌱'; title='Đang trên đà phát triển';
+    desc='Bạn đã có những nền tảng cơ bản tốt. Với nỗ lực có định hướng và tập trung đúng chỗ, bạn hoàn toàn có thể tiến xa hơn rất nhiều.';
+  } else {
+    emoji='🔥'; title='Giai đoạn xây dựng nền tảng';
+    desc='Đây là thời điểm quan trọng để bạn xây dựng lại từ nền tảng. Nhận ra điểm cần cải thiện là bước đầu tiên rất can đảm và đáng trân trọng.';
+  }
+
+  document.getElementById('r-emoji').textContent = emoji;
+  document.getElementById('r-title').textContent = title;
+  document.getElementById('r-desc').textContent = desc;
+
+  const grid = document.getElementById('score-grid');
+  grid.innerHTML = '';
+  sc.forEach(s => {
+    const isHigh = s.score >= 60;
+    const card = document.createElement('div');
+    card.className = 'score-card';
+    card.innerHTML = `
+      <div class="sc-header">
+        <span class="sc-label">${s.label}</span>
+        <span class="sc-val" style="color:${s.fill}">${s.score}%</span>
+      </div>
+      <div class="sc-bar"><div class="sc-fill" style="width:0%;background:${s.fill}" data-w="${s.score}"></div></div>
+      <p class="sc-tag" style="color:${isHigh?s.fill:'var(--text-muted)'}">${isHigh ? '✓ Điểm mạnh' : '→ Cần phát triển'}</p>
+    `;
+    grid.appendChild(card);
+  });
+
+  // animate bars
+  setTimeout(() => {
+    document.querySelectorAll('.sc-fill').forEach(el => { el.style.width = el.dataset.w + '%'; });
+  }, 200);
+
+  const adviceWrap = document.getElementById('advice-cards');
+  adviceWrap.innerHTML = '';
+  sc.forEach((s,i) => {
+    const isHigh = s.score >= 60;
+    const card = document.createElement('div');
+    card.className = 'advice-card';
+    card.style.cssText = `background:${isHigh ? s.bg : 'var(--surface)'};border-color:${isHigh ? s.fill+'33' : 'var(--border)'}`;
+    card.innerHTML = `
+      <div class="advice-card-header">
+        <div class="advice-icon" style="background:${s.fill}22;color:${s.fill}">
+          <svg viewBox="0 0 24 24"><path d="${s.icon}"/></svg>
+        </div>
+        <span class="advice-card-label" style="color:${s.fill}">${s.label}</span>
+        <span class="advice-card-status" style="background:${isHigh?s.fill+'22':'#f1f0f8'};color:${isHigh?s.fill:'var(--text-muted)'}">${isHigh?'Điểm mạnh':'Cần cải thiện'}</span>
+      </div>
+      <p class="advice-card-text">${isHigh ? ADVICE[i].high : ADVICE[i].low}</p>
+    `;
+    adviceWrap.appendChild(card);
+  });
+
+  show('result');
+}
+
+function restart() { cur = 0; answers = new Array(QUESTIONS.length).fill(null); show('intro'); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function shareResult() {
+  const sc = calcScores();
+  const avg = Math.round(sc.reduce((a,b)=>a+b.score,0)/sc.length);
+  const text = `Tôi vừa hoàn thành bài test "Khám Phá Bản Thân"!\n📊 Điểm trung bình: ${avg}%\n🧠 Nhận thức: ${sc[0].score}% | 🔧 Kỹ năng: ${sc[1].score}%\n💙 Thái độ: ${sc[2].score}% | 🛡 Kỷ luật: ${sc[3].score}%`;
+  if (navigator.share) {
+    navigator.share({ title: 'Bài Test Nhận Thức Bản Thân', text });
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('Đã sao chép kết quả!'));
+  } else {
+    showToast('Điểm TB: ' + avg + '%');
+  }
+}
+</script>
+</body>
+</html>
